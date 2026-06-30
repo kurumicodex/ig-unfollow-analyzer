@@ -66,10 +66,10 @@ Jika Anda ingin memodifikasi atau menjalankan aplikasi ini di komputer Anda:
 
 ```bash
 # 1. Clone repositori ini
-git clone https://github.com/USERNAME_ANDA/NAMA_REPOSITORI.git
+git clone https://github.com/kurumicodex/ig-unfollow-analyzer
 
 # 2. Masuk ke dalam direktori
-cd NAMA_REPOSITORI
+cd ig-unfollow-analyzer
 
 # 3. Jalankan server lokal (opsional, karena file HTML bisa langsung dibuka)
 # Anda bisa menggunakan Live Server di VSCode, atau:
