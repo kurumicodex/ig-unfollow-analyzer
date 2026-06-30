@@ -14,6 +14,13 @@
   [![Client-Side](https://img.shields.io/badge/100%25-Client--Side-success)](#)
 </div>
 
+<br>
+
+<div align="center">
+  <!-- GANTI URL DI BAWAH DENGAN URL GAMBAR SCREENSHOT APLIKASI ANDA -->
+  <img src="https://kurumi.id/uploads/krm_1782822881_ae64959524.png" alt="Preview Dashboard IgTracker" width="100%" style="border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+</div>
+
 ---
 
 ## 💡 Mengapa Aplikasi Ini Ada?
