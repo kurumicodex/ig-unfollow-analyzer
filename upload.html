@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bandingkan Data — IgTracker</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    .nav {
+      border-bottom: 1px solid hsl(var(--border));
+      background: hsl(var(--background));
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px; padding: 0 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .brand {
+      display: flex; align-items: center; gap: .5rem;
+      font-weight: 600; font-size: .9375rem; letter-spacing: -.02em;
+      color: hsl(var(--foreground));
+    }
+
+    /* MAIN */
+    .upload-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    /* UPLOAD CARD */
+    .upload-card {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .upload-card-head {
+      padding: 1.5rem 1.5rem .75rem;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .upload-card-head h1 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: hsl(var(--foreground));
+    }
+    .upload-card-head p {
+      font-size: .8125rem;
+      color: hsl(var(--muted-foreground));
+      margin-top: .25rem;
+    }
+
+    .upload-card-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    /* DROP ZONE */
+    .drop-zone {
+      border: 1px dashed hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      background: transparent;
+      text-align: center;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: hsl(var(--ring));
+      background: hsl(var(--accent) / .4);
+    }
+    .drop-icon {
+      width: 2.5rem; height: 2.5rem;
+      color: hsl(var(--muted-foreground));
+      stroke-width: 1.5;
+      transition: color .15s;
+    }
+    .drop-zone:hover .drop-icon, .drop-zone.dragover .drop-icon {
+      color: hsl(var(--foreground));
+    }
+    .drop-zone-text h3 {
+      font-size: .875rem;
+      font-weight: 500;
+      color: hsl(var(--foreground));
+      margin-bottom: .25rem;
+    }
+    .drop-zone-text p {
+      font-size: .75rem;
+      color: hsl(var(--muted-foreground));
+    }
+
+    /* FILE INFO */
+    .file-info {
+      display: none;
+      align-items: center;
+      gap: .875rem;
+      background: hsl(var(--muted) / .5);
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: .875rem 1rem;
+      margin-top: .875rem;
+    }
+    .file-info.visible { display: flex; }
+    .file-info-icon {
+      width: 2rem; height: 2rem;
+      border-radius: calc(var(--radius) - 2px);
+      background: hsl(var(--background));
+      border: 1px solid hsl(var(--border));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .file-info-meta { flex: 1; min-width: 0; }
+    .file-info-name {
+      font-size: .8125rem; font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .file-info-size { font-size: .75rem; color: hsl(var(--muted-foreground)); }
+
+    /* FOOTER NOTE */
+    .upload-note {
+      display: flex;
+      align-items: flex-start;
+      gap: .625rem;
+      margin-top: 1.25rem;
+      padding: .875rem 1rem;
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      background: hsl(var(--muted) / .3);
+    }
+    .upload-note p {
+      font-size: .75rem;
+      color: hsl(var(--muted-foreground));
+      line-height: 1.6;
+    }
+    .upload-note strong { color: hsl(var(--foreground)); }
+
+    /* LOADING */
+    .loading-overlay { border-radius: var(--radius); }
+
+    /* SPINNER PROGRESS */
+    .progress { height: .2rem; margin-top: .75rem; }
+
+    /* SEPARATOR */
+    .or-divider {
+      display: flex; align-items: center; gap: .75rem;
+      color: hsl(var(--muted-foreground)); font-size: .75rem;
+      margin: .875rem 0;
+    }
+    .or-divider::before, .or-divider::after {
+      content: ''; flex: 1; height: 1px; background: hsl(var(--border));
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="dashboard.html" class="brand">
+        <i data-lucide="scan-line" class="w-4 h-4" style="color:hsl(var(--muted-foreground))"></i>
+        IgTracker
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="dashboard.html" class="btn btn-ghost btn-sm">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="upload-main">
+    <div class="upload-card card relative" id="uploadCard">
+
+      <!-- HEAD -->
+      <div class="upload-card-head">
+        <h1>Bandingkan Data</h1>
+        <p>Upload file ZIP Instagram terbaru untuk dibandingkan dengan data sebelumnya.</p>
+      </div>
+
+      <!-- BODY -->
+      <div class="upload-card-body">
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="dropZone">
+          <i data-lucide="cloud-upload" class="drop-icon"></i>
+          <div class="drop-zone-text">
+            <h3>Seret & Letakkan File di Sini</h3>
+            <p>Mendukung format .zip, .json, dan .html</p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnSelectFile">Pilih File</button>
+          <input type="file" id="fileInput" accept=".zip,.json,.html" multiple style="display:none">
+        </div>
+
+        <!-- File Info -->
+        <div class="file-info" id="fileInfo">
+          <div class="file-info-icon">
+            <i data-lucide="file" class="w-4 h-4 text-muted-foreground"></i>
+          </div>
+          <div class="file-info-meta">
+            <div class="file-info-name" id="fileName">data.zip</div>
+            <div class="file-info-size" id="fileSize">2.4 MB</div>
+          </div>
+          <i data-lucide="check-circle" class="w-4 h-4" style="color:hsl(var(--color-green));flex-shrink:0"></i>
+        </div>
+
+        <!-- Divider -->
+        <div class="or-divider">Panduan Upload</div>
+
+        <!-- Compare Info -->
+        <div class="upload-note" style="margin-top:1rem;border-color:hsl(var(--color-blue)/0.3);background:hsl(var(--color-blue)/0.05)">
+          <i data-lucide="git-compare" class="w-4 h-4" style="color:hsl(var(--color-blue));flex-shrink:0;margin-top:1px"></i>
+          <p>
+            <strong style="color:hsl(var(--foreground))">Cara kerja perbandingan:</strong>
+            Upload file ZIP terbaru dari Instagram. Sistem akan otomatis membandingkan dengan data lama —
+            siapa yang <strong>baru unfollow</strong>, siapa yang <strong>follow balik</strong>, dan perubahan lainnya.
+          </p>
+        </div>
+
+        <!-- Guide -->
+        <div class="upload-note" style="margin-top:.625rem">
+          <i data-lucide="info" class="w-4 h-4 text-muted-foreground" style="flex-shrink:0;margin-top:1px"></i>
+          <p>
+            Dapatkan file dari <strong>Instagram → Settings → Accounts Center → Download your information</strong>.
+            Pilih <strong>Followers and Following</strong>, format <strong>JSON/HTML</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- LOADING OVERLAY -->
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner spinner-lg"></div>
+        <p class="text-sm font-medium" id="loadingText" style="margin-top:.75rem">Menganalisis file...</p>
+        <div style="width:200px;margin-top:.75rem">
+          <div class="progress">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/toast.js"></script>
+  <script type="module" src="js/storage.js"></script>
+  <script type="module" src="js/zip-parser.js"></script>
+  <script type="module" src="js/json-parser.js"></script>
+  <script type="module" src="js/html-parser.js"></script>
+  <script type="module" src="js/upload.js"></script>
+  <script>
+    lucide.createIcons();
+    gsap.fromTo('#uploadCard',
+      {y:16,opacity:0},
+      {y:0,opacity:1,duration:.5,ease:'power2.out'}
+    );
+  </script>
+</body>
+</html>
